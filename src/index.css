@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0D0D0D;
+  --color-accent: #C8102E;
+  --color-gold: #E8C87A;
+  --color-text: #F5F5F0;
+  --color-surface: #161616;
+  --color-border: rgba(200, 16, 46, 0.25);
+  --font-mincho: 'Shippori Mincho', serif;
+  --font-sans: 'DM Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0D0D0D;
+  color: #F5F5F0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: #0D0D0D;
+  color: #F5F5F0;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+}
+
+::selection {
+  background: rgba(200, 16, 46, 0.35);
+  color: #F5F5F0;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0D0D;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8102E;
+  border-radius: 2px;
+}
