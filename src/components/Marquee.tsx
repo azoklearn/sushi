@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 
-const ITEMS = 'SUSHI  •  MAKI  •  SASHIMI  •  PAD THAÏ  •  GYOZA  •  RAMEN  •  WONTON  •  ROLLS  •  '
+/* Texte du ticker selon la charte */
+const ITEMS = 'SUSHI TORI  •  NOAILLES  •  JAPONAIS  •  THAÏ  •  7J/7  •  '
 
 export default function Marquee() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -14,7 +15,7 @@ export default function Marquee() {
     const totalWidth = container.scrollWidth / 2
     tweenRef.current = gsap.to(container, {
       x: -totalWidth,
-      duration: 28,
+      duration: 22,
       ease: 'none',
       repeat: -1,
       modifiers: {
@@ -24,7 +25,6 @@ export default function Marquee() {
 
     const pause = () => tweenRef.current?.pause()
     const play = () => tweenRef.current?.play()
-
     container.parentElement?.addEventListener('mouseenter', pause)
     container.parentElement?.addEventListener('mouseleave', play)
 
@@ -35,30 +35,29 @@ export default function Marquee() {
     }
   }, [])
 
-  const repeated = Array(4).fill(ITEMS).join('')
+  const repeated = Array(6).fill(ITEMS).join('')
 
   return (
+    /* Fond magenta #c0337a, texte blanc — signature visuelle */
     <div
-      className="overflow-hidden py-5 relative"
-      style={{
-        borderTop: '1px solid rgba(200,16,46,0.25)',
-        borderBottom: '1px solid rgba(200,16,46,0.25)',
-        background: '#0D0D0D',
-      }}
+      className="overflow-hidden py-4 relative"
+      style={{ background: '#c0337a' }}
     >
       <div ref={containerRef} className="flex whitespace-nowrap will-change-transform">
-        <span
-          className="text-2xl italic"
-          style={{ fontFamily: "'Shippori Mincho', serif", color: '#C8102E', paddingRight: '2rem' }}
-        >
-          {repeated}
-        </span>
-        <span
-          className="text-2xl italic"
-          style={{ fontFamily: "'Shippori Mincho', serif", color: '#C8102E', paddingRight: '2rem' }}
-        >
-          {repeated}
-        </span>
+        {[0, 1].map(idx => (
+          <span
+            key={idx}
+            className="text-sm font-semibold tracking-[0.28em]"
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              color: '#ffffff',
+              paddingRight: '2rem',
+              opacity: 0.92,
+            }}
+          >
+            {repeated}
+          </span>
+        ))}
       </div>
     </div>
   )

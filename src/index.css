@@ -1,15 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap');
+/* Google Fonts: Playfair Display (titres) + Inter (corps) */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
+/* Palette officielle Sushi Tori */
 @theme {
-  --color-bg: #0D0D0D;
-  --color-accent: #C8102E;
-  --color-gold: #E8C87A;
-  --color-text: #F5F5F0;
-  --color-surface: #161616;
-  --color-border: rgba(200, 16, 46, 0.25);
-  --font-mincho: 'Shippori Mincho', serif;
-  --font-sans: 'DM Sans', sans-serif;
+  --color-bg: #0d0d0d;
+  --color-magenta: #c0337a;
+  --color-white: #ffffff;
+  --color-surface: #2a2a2a;
+  --color-text-secondary: #e8e8e8;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
 }
 
 * {
@@ -20,14 +21,14 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #0D0D0D;
-  color: #F5F5F0;
+  background-color: #0d0d0d;
+  color: #ffffff;
 }
 
 body {
-  font-family: 'DM Sans', sans-serif;
-  background-color: #0D0D0D;
-  color: #F5F5F0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #0d0d0d;
+  color: #ffffff;
   overflow-x: hidden;
   cursor: none;
 }
@@ -39,17 +40,17 @@ body {
 }
 
 ::selection {
-  background: rgba(200, 16, 46, 0.35);
-  color: #F5F5F0;
+  background: rgba(192, 51, 122, 0.4);
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
   width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #0D0D0D;
+  background: #0d0d0d;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C8102E;
+  background: #c0337a;
   border-radius: 2px;
 }

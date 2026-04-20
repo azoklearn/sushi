@@ -1,24 +1,26 @@
 import { motion } from 'framer-motion'
 
+const MAGENTA = '#c0337a'
+const WHITE = '#ffffff'
 const ABOUT_IMG = 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=80'
 
-const pills = ['7j/7', 'Midi & Soir', 'Sur place & À emporter']
+const pills = ['7j/7', 'Midi & Soir', 'Sur place & À emporter', 'Fait maison']
 
 export default function About() {
   return (
     <section
       id="about"
       className="relative overflow-hidden"
-      style={{ borderTop: '1px solid rgba(200,16,46,0.25)' }}
+      style={{ borderTop: `1px solid rgba(192,51,122,0.2)` }}
     >
-      <div className="flex flex-col md:flex-row min-h-[520px]">
+      <div className="flex flex-col md:flex-row min-h-[540px]">
         {/* Image */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="relative md:w-[60%] h-64 md:h-auto overflow-hidden"
+          transition={{ duration: 0.85 }}
+          className="relative md:w-[58%] h-64 md:h-auto overflow-hidden"
         >
           <img
             src={ABOUT_IMG}
@@ -29,57 +31,64 @@ export default function About() {
           <div
             className="absolute inset-0"
             style={{
-              background:
-                'linear-gradient(to right, transparent 60%, #0D0D0D 100%)',
+              background: 'linear-gradient(to right, transparent 50%, #0d0d0d 100%)',
             }}
           />
         </motion.div>
 
-        {/* Text */}
+        {/* Texte */}
         <motion.div
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="md:w-[40%] flex flex-col justify-center px-8 md:px-14 py-14"
-          style={{ background: '#0D0D0D' }}
+          transition={{ duration: 0.85, delay: 0.12 }}
+          className="md:w-[42%] flex flex-col justify-center px-8 md:px-14 py-14"
+          style={{ background: '#0d0d0d' }}
         >
           <span
-            className="text-[11px] uppercase tracking-[0.3em] mb-5 block"
-            style={{ color: '#C8102E', fontFamily: "'DM Sans', sans-serif" }}
+            className="text-[11px] uppercase tracking-[0.32em] mb-5 block"
+            style={{ color: MAGENTA, fontFamily: "'Inter', sans-serif" }}
           >
             Notre Histoire
           </span>
 
           <h2
-            className="text-3xl md:text-4xl mb-6 leading-tight"
-            style={{ fontFamily: "'Shippori Mincho', serif", color: '#F5F5F0', fontWeight: 500 }}
+            className="text-3xl md:text-4xl mb-2 font-bold leading-tight"
+            style={{ fontFamily: "'Playfair Display', serif", color: WHITE }}
           >
-            L'Asie au cœur<br />de Marseille
+            La fusion Japon × Thaïlande
           </h2>
+          <h3
+            className="text-xl md:text-2xl mb-6 italic"
+            style={{ fontFamily: "'Playfair Display', serif", color: 'rgba(255,255,255,0.5)' }}
+          >
+            au cœur de Noailles
+          </h3>
+
+          {/* Séparateur magenta */}
+          <div className="w-12 h-0.5 mb-6" style={{ background: MAGENTA }} />
 
           <p
-            className="text-sm leading-relaxed mb-10"
+            className="text-sm leading-[1.85] mb-10"
             style={{
-              color: 'rgba(245,245,240,0.6)',
-              fontFamily: "'DM Sans', sans-serif",
+              color: '#e8e8e8',
+              fontFamily: "'Inter', sans-serif",
               fontWeight: 300,
-              lineHeight: '1.8',
             }}
           >
-            Au carrefour du quartier le plus vivant de Marseille, Sushi Tori Noailles vous invite à un voyage culinaire entre le Japon et la Thaïlande. Chaque plat est préparé avec des produits frais, dans le respect des traditions asiatiques.
+            Au carrefour du quartier le plus vivant de Noailles, Sushi Tori vous invite à un voyage culinaire entre le Japon et la Thaïlande. Deux cultures, une seule passion : cuisiner avec des produits frais, dans le respect des traditions asiatiques. Chaque plat raconte une histoire, chaque bouchée est un souvenir.
           </p>
 
           <div className="flex flex-wrap gap-3">
             {pills.map(p => (
               <span
                 key={p}
-                className="px-4 py-2 rounded-sm text-xs font-medium tracking-[0.1em]"
+                className="px-4 py-1.5 rounded-full text-xs font-medium tracking-[0.1em]"
                 style={{
-                  border: '1px solid rgba(200,16,46,0.4)',
-                  color: '#F5F5F0',
-                  fontFamily: "'DM Sans', sans-serif",
-                  background: 'rgba(200,16,46,0.08)',
+                  border: `1px solid rgba(192,51,122,0.45)`,
+                  color: WHITE,
+                  fontFamily: "'Inter', sans-serif",
+                  background: 'rgba(192,51,122,0.1)',
                 }}
               >
                 {p}

@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 
+/* Curseur custom magenta — desktop uniquement */
 export default function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null)
+  const dotRef = useRef<HTMLDivElement>(null)
   const [hovered, setHovered] = useState(false)
   const pos = useRef({ x: -100, y: -100 })
   const current = useRef({ x: -100, y: -100 })
@@ -12,6 +14,10 @@ export default function CustomCursor() {
 
     const move = (e: MouseEvent) => {
       pos.current = { x: e.clientX, y: e.clientY }
+      // Dot suit exactement
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate(${e.clientX - 3}px, ${e.clientY - 3}px)`
+      }
     }
 
     const onEnter = () => setHovered(true)
@@ -26,10 +32,11 @@ export default function CustomCursor() {
     })
 
     const loop = () => {
-      current.current.x += (pos.current.x - current.current.x) * 0.12
-      current.current.y += (pos.current.y - current.current.y) * 0.12
+      current.current.x += (pos.current.x - current.current.x) * 0.1
+      current.current.y += (pos.current.y - current.current.y) * 0.1
       if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate(${current.current.x - 8}px, ${current.current.y - 8}px) ${hovered ? 'scale(3)' : 'scale(1)'}`
+        const scale = hovered ? 2.5 : 1
+        cursorRef.current.style.transform = `translate(${current.current.x - 10}px, ${current.current.y - 10}px) scale(${scale})`
       }
       rafRef.current = requestAnimationFrame(loop)
     }
@@ -46,14 +53,24 @@ export default function CustomCursor() {
   }, [hovered])
 
   return (
-    <div
-      ref={cursorRef}
-      className="fixed top-0 left-0 w-4 h-4 rounded-full pointer-events-none z-[9999] hidden md:block"
-      style={{
-        border: '1px solid #C8102E',
-        transition: 'transform 0.1s ease',
-        willChange: 'transform',
-      }}
-    />
+    <>
+      {/* Cercle principal (lag) */}
+      <div
+        ref={cursorRef}
+        className="fixed top-0 left-0 w-5 h-5 rounded-full pointer-events-none z-[9999] hidden md:block"
+        style={{
+          border: '1.5px solid #c0337a',
+          transition: 'transform 0.12s ease, opacity 0.2s',
+          willChange: 'transform',
+          mixBlendMode: 'normal',
+        }}
+      />
+      {/* Petit point centré (instantané) */}
+      <div
+        ref={dotRef}
+        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full pointer-events-none z-[9999] hidden md:block"
+        style={{ background: '#c0337a', willChange: 'transform' }}
+      />
+    </>
   )
 }
